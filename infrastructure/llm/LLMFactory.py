@@ -34,6 +34,7 @@ class LLMProviderFactory:
                 model=self.config.GENERATION_MODEL_NAME,
                 temperature=temp,
                 max_tokens=tokens,
+                api_key=self.config.GOOGLE_API_KEY,
             )
 
         logger.error(f"Unsupported LLM provider: {provider}")
