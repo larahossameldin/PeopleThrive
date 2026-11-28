@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     # generation specs
     GENERATION_PROVIDER: str = "OPENAI"
     GENERATION_MODEL_NAME: str = "gpt-4o-mini"
+    GENERATION_DEFAULT_MAX_TOKENS: int= 1500
     GENERATION_DEFAULT_TEMPERATURE: float = 0.1
 
     # LLM Providers API keys
