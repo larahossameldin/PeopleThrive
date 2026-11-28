@@ -1,0 +1,9 @@
+langgraph>=0.2.0
+langchain-core>=0.3.0
+langchain-openai>=0.2.0
+
+# Tools & Utilities
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+pydantic-settings>=2.8.1
+loguru>=0.7.0
