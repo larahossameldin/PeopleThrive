@@ -1,6 +1,7 @@
+# llm & agent
 langgraph>=0.2.0
 langchain-core>=0.3.0
-langchain-openai>=0.2.0
+langchain-google-genai>=4.3.2
 
 # Tools & Utilities
 pydantic>=2.0.0

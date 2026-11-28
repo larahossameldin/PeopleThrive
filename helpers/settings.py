@@ -11,10 +11,18 @@ class Settings(BaseSettings):
         extra="ignore",
     )
 
+    # general
     APP_NAME: str = "operia"
     ENVIRONMENT: Literal["local", "staging", "production"] = "local"
     LOG_LEVEL: str = "INFO"
 
+    # generation specs
+    GENERATION_PROVIDER: str = "OPENAI"
+    GENERATION_MODEL_NAME: str = "gpt-4o-mini"
+    GENERATION_DEFAULT_TEMPERATURE: float = 0.1
+
+    # LLM Providers API keys
+    GOOGLE_API_KEY: str | None = None
 
     @property
     def is_local(self) -> bool:
