@@ -49,7 +49,13 @@ class LLMProviderFactory:
         if provider == ModelProvider.GOOGLE.value:
             return GoogleGenerativeAIEmbeddings(
                 model=self.config.EMBEDDING_MODEL_NAME,
+                api_key=self.config.GOOGLE_API_KEY,
             )
+
+        if provider == ModelProvider.LOCAL.value:
+            # offline, for tests / demos without internet (lower quality than Google)
+            from infrastructure.llm.local_embeddings import HashingEmbeddings
+            return HashingEmbeddings()
 
         logger.error(f"Unsupported Embedding provider: {provider}")
         raise ValueError(f"Provider '{provider}' is not supported.")
