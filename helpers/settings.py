@@ -22,6 +22,18 @@ class Settings(BaseSettings):
     GENERATION_DEFAULT_MAX_TOKENS: int= 1500
     GENERATION_DEFAULT_TEMPERATURE: float = 0.1
 
+    # embedding specs (used by rag/ - Member 2)
+    EMBEDDING_PROVIDER: str = "GOOGLE"
+    EMBEDDING_MODEL_NAME: str = "gemini-embedding-001"
+
+    # vector database / retrieval (used by rag/ - Member 2)
+    CHROMA_PERSIST_DIR: str = "rag/chroma_db"      # relative paths are resolved from the repo root
+    CHROMA_COLLECTION_NAME: str = "hr_documents"
+    RAG_CHUNK_SIZE: int = 900
+    RAG_CHUNK_OVERLAP: int = 150
+    RAG_TOP_K: int = 4
+    RAG_MIN_SCORE: float = 0.55                   # cosine similarity below this = "not relevant"
+
     # LLM Providers API keys
     GOOGLE_API_KEY: str | None = None
 

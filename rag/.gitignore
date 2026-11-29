@@ -1,0 +1,5 @@
+# local vector database (rebuild with: python -m rag.ingest)
+chroma_db/
+# public documents are downloaded locally (python -m rag.fetch_sources), not committed
+data/external/*
+!data/external/.gitkeep
