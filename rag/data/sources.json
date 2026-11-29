@@ -1,0 +1,118 @@
+{
+  "_comment": "Official list of documents for the ChromaDB knowledge base (Member 2). Files in data/external/ are downloaded by `python -m rag.fetch_sources` and are git-ignored; files in data/synthetic/ are written for this project and are committed. Any extra .pdf/.txt/.md placed in those folders is ingested automatically.",
+  "sources": [
+    {
+      "id": "shrm_retention_toolkit",
+      "title": "SHRM Toolkit: Managing for Employee Retention",
+      "publisher": "SHRM (Society for Human Resource Management)",
+      "url": "https://ilcourtsaudio.blob.core.windows.net/antilles-resources/resources/c0d03c45-db1f-42ed-a0eb-8d76ab8f313d/Managing_Employee_Retention_SHRM_Toolkit.pdf",
+      "doc_type": "toolkit",
+      "origin": "external",
+      "fetch": "pdf",
+      "file": "external/shrm_retention_toolkit.pdf",
+      "ingest": true
+    },
+    {
+      "id": "uga_staff_retention",
+      "title": "UGA Student Affairs: Staff Retention and Stay Interviews",
+      "publisher": "University of Georgia, Student Affairs",
+      "url": "https://studentaffairs.uga.edu/staff-retention/",
+      "doc_type": "guideline",
+      "origin": "external",
+      "fetch": "web",
+      "file": "external/uga_staff_retention.txt",
+      "ingest": true
+    },
+    {
+      "id": "shrm_topics_tools",
+      "title": "SHRM Topics and Tools (hub page)",
+      "publisher": "SHRM",
+      "url": "https://www.shrm.org/topics-tools",
+      "doc_type": "article",
+      "origin": "external",
+      "file": "",
+      "ingest": false,
+      "note": "Reference only. This is a hub page, and SHRM articles are metered / member-only with reuse restrictions, so they are NOT scraped. If you have legitimate access to an article, save it as .txt or .pdf in rag/data/external/ and it will be ingested automatically."
+    },
+    {
+      "id": "synthetic_flexible_work_overtime",
+      "title": "Sample Policy: Flexible Work, Workload and Overtime",
+      "publisher": "PeopleThrive project (synthetic)",
+      "url": "",
+      "doc_type": "policy",
+      "origin": "synthetic",
+      "file": "synthetic/flexible_work_overtime_policy.md",
+      "ingest": true
+    },
+    {
+      "id": "synthetic_training_development",
+      "title": "Sample Policy: Training and Development",
+      "publisher": "PeopleThrive project (synthetic)",
+      "url": "",
+      "doc_type": "policy",
+      "origin": "synthetic",
+      "file": "synthetic/training_development_policy.md",
+      "ingest": true
+    },
+    {
+      "id": "synthetic_career_promotion",
+      "title": "Sample Guidelines: Career Pathing and Promotion",
+      "publisher": "PeopleThrive project (synthetic)",
+      "url": "",
+      "doc_type": "guideline",
+      "origin": "synthetic",
+      "file": "synthetic/career_pathing_promotion_guidelines.md",
+      "ingest": true
+    },
+    {
+      "id": "synthetic_compensation_benefits",
+      "title": "Sample Guide: Compensation, Recognition and Benefits",
+      "publisher": "PeopleThrive project (synthetic)",
+      "url": "",
+      "doc_type": "guideline",
+      "origin": "synthetic",
+      "file": "synthetic/compensation_recognition_benefits_guide.md",
+      "ingest": true
+    },
+    {
+      "id": "synthetic_wellbeing_worklife",
+      "title": "Sample Policy: Employee Wellbeing and Work-Life Balance",
+      "publisher": "PeopleThrive project (synthetic)",
+      "url": "",
+      "doc_type": "policy",
+      "origin": "synthetic",
+      "file": "synthetic/wellbeing_work_life_balance_policy.md",
+      "ingest": true
+    },
+    {
+      "id": "synthetic_stay_conversations",
+      "title": "Sample Guide: Manager Stay Conversations and Team Environment",
+      "publisher": "PeopleThrive project (synthetic)",
+      "url": "",
+      "doc_type": "guideline",
+      "origin": "synthetic",
+      "file": "synthetic/manager_stay_conversations_guide.md",
+      "ingest": true
+    },
+    {
+      "id": "synthetic_onboarding_early_tenure",
+      "title": "Sample Guide: Onboarding and Early-Tenure Support",
+      "publisher": "PeopleThrive project (synthetic)",
+      "url": "",
+      "doc_type": "guideline",
+      "origin": "synthetic",
+      "file": "synthetic/onboarding_early_tenure_guide.md",
+      "ingest": true
+    },
+    {
+      "id": "synthetic_responsible_use",
+      "title": "Sample Policy: Responsible Use of Attrition Risk Estimates",
+      "publisher": "PeopleThrive project (synthetic)",
+      "url": "",
+      "doc_type": "policy",
+      "origin": "synthetic",
+      "file": "synthetic/responsible_use_of_attrition_estimates.md",
+      "ingest": true
+    }
+  ]
+}
