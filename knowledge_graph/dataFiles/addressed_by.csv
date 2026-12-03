@@ -1,0 +1,25 @@
+factor,target_label,target_name
+OverTime,HRPolicy,"Flexible Work, Workload and Overtime"
+OverTime,Benefit,Time off in lieu
+BusinessTravel,HRPolicy,"Flexible Work, Workload and Overtime"
+DistanceFromHome,HRPolicy,"Flexible Work, Workload and Overtime"
+DistanceFromHome,Benefit,Commuting allowance
+WorkLifeBalance,HRPolicy,Employee Wellbeing and Work-Life Balance
+WorkLifeBalance,Benefit,Employee assistance programme
+WorkLifeBalance,Benefit,Wellness allowance
+WorkLifeBalance,Benefit,Mental health days
+EnvironmentSatisfaction,HRPolicy,Employee Wellbeing and Work-Life Balance
+JobInvolvement,HRPolicy,Employee Wellbeing and Work-Life Balance
+RelationshipSatisfaction,HRPolicy,Manager Stay Conversations
+RelationshipSatisfaction,HRPolicy,Employee Wellbeing and Work-Life Balance
+YearsSinceLastPromotion,HRPolicy,Career Pathing and Promotion
+YearsSinceLastPromotion,TrainingProgram,Job shadowing and rotations
+YearsInCurrentRole,HRPolicy,Career Pathing and Promotion
+TrainingTimesLastYear,HRPolicy,Training and Development
+StockOptionLevel,HRPolicy,"Compensation, Recognition and Benefits"
+StockOptionLevel,Benefit,Stock options
+PercentSalaryHike,HRPolicy,"Compensation, Recognition and Benefits"
+MonthlyIncome,HRPolicy,"Compensation, Recognition and Benefits"
+NumCompaniesWorked,HRPolicy,Onboarding and Early-Tenure Support
+YearsAtCompany,HRPolicy,Onboarding and Early-Tenure Support
+YearsAtCompany,TrainingProgram,Mentoring

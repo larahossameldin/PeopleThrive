@@ -34,6 +34,11 @@ class Settings(BaseSettings):
     RAG_TOP_K: int = 4
     RAG_MIN_SCORE: float = 0.55                   # cosine similarity below this = "not relevant"
 
+    # graph database (used by knowledge_graph/ mirna)
+    NEO4J_URI: str = "bolt://localhost:7687"
+    NEO4J_USER: str = "neo4j"
+    NEO4J_PASSWORD: str | None = None            
+
     # LLM Providers API keys
     GOOGLE_API_KEY: str | None = None
 
