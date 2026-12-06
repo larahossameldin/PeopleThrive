@@ -242,12 +242,7 @@ If the request is unsafe or unsupported, refuse or explain the limitation and fi
 def build_messages(state: dict[str, Any]) -> list:
     """
     Build the message list passed to the LLM.
-
     The system prompt is placed first, followed by the conversation history.
-
-    Tool results are expected to already exist in the message history as
-    ToolMessages. Do not append state["tool_results"] separately, because
-    that could duplicate tool outputs.
 
     Args:
         state: Current LangGraph agent state.
