@@ -41,34 +41,6 @@ def _get_bound_llm():
     return llm.bind_tools(schemas)
 
 
-_TEST_LLM = None
-
-
-def set_llm_for_testing(llm: Any | None = None) -> None:
-    """
-    Inject a fake LLM for unit testing.
-
-    Pass None to clear the injected model and use the real configured LLM.
-    """
-
-    global _TEST_LLM
-
-    _TEST_LLM = llm
-    _get_bound_llm.cache_clear()
-
-
-def _get_llm():
-    """Return the injected test model or the configured production model."""
-
-    if _TEST_LLM is not None:
-        if hasattr(_TEST_LLM, "bind_tools"):
-            return _TEST_LLM.bind_tools(get_llm_tool_schemas())
-
-        return _TEST_LLM
-
-    return _get_bound_llm()
-
-
 # =============================================================================
 # Logging
 # =============================================================================
@@ -95,6 +67,12 @@ def _log_control_action(
 # Helpers
 # =============================================================================
 
+def _plain_ai_message(content: str) -> AIMessage:
+    """Create an AIMessage without tool calls."""
+
+    return AIMessage(content=content)
+
+
 def _content_to_text(content: Any) -> str:
     """Convert an LLM response's content into readable text."""
 
@@ -120,59 +98,6 @@ def _content_to_text(content: Any) -> str:
         return "\n".join(parts).strip()
 
     return str(content).strip()
-
-
-def _plain_ai_message(content: str) -> AIMessage:
-    """Create an AIMessage without tool calls."""
-
-    return AIMessage(content=content)
-
-
-def _safe_finish(
-    iteration: int,
-    reason: str,
-    error: str | None = None,
-) -> dict[str, Any]:
-    """Return a finish action without leaving a pending tool call."""
-
-    message_text = reason or "I have enough information to respond."
-
-    _log_control_action(
-        iteration=iteration,
-        action="finish",
-        reason=message_text,
-    )
-
-    return {
-        "messages": [_plain_ai_message(message_text)],
-        "iteration_count": iteration,
-        "next_action": "finish",
-        "question": None,
-        "error": error,
-    }
-
-
-def _is_prohibited_employment_decision(user_text: str) -> bool:
-    """
-    Detect explicit requests to make actual employment decisions.
-
-    General questions about HR policies, promotions, or compensation
-    remain answerable.
-    """
-
-    text = user_text.lower()
-
-    patterns = [
-        r"\bshould\s+we\s+(fire|terminate|dismiss|lay\s+off)\b",
-        r"\b(who|which\s+employee)\s+should\s+we\s+(fire|terminate|dismiss)\b",
-        r"\bdecide\s+whether\s+to\s+(fire|terminate|promote|demote)\b",
-        r"\bshould\s+this\s+employee\s+be\s+(fired|terminated|promoted|demoted)\b",
-        r"\bmake\s+the\s+(firing|termination|promotion|demotion)\s+decision\b",
-        r"\bchoose\s+who\s+to\s+(fire|promote|demote)\b",
-        r"\bdecide\s+(this\s+employee'?s?\s+)?(salary|pay|raise|bonus)\b",
-    ]
-
-    return any(re.search(pattern, text) for pattern in patterns)
 
 
 def _get_latest_user_text(state: AgentState) -> str:
@@ -229,6 +154,53 @@ def _get_tool_calls(response: Any) -> list[dict[str, Any]]:
     ]
 
 
+def _safe_finish(
+    iteration: int,
+    reason: str,
+    error: str | None = None,
+) -> dict[str, Any]:
+    """Return a finish action without leaving a pending tool call."""
+
+    message_text = reason or "I have enough information to respond."
+
+    _log_control_action(
+        iteration=iteration,
+        action="finish",
+        reason=message_text,
+    )
+
+    return {
+        "messages": [_plain_ai_message(message_text)],
+        "iteration_count": iteration,
+        "next_action": "finish",
+        "question": None,
+        "error": error,
+    }
+
+
+def _is_prohibited_employment_decision(user_text: str) -> bool:
+    """
+    Detect explicit requests to make actual employment decisions.
+
+    General questions about HR policies, promotions, or compensation
+    remain answerable.
+    """
+
+    text = user_text.lower()
+
+    patterns = [
+        r"\bshould\s+we\s+(fire|terminate|dismiss|lay\s+off)\b",
+        r"\b(who|which\s+employee)\s+should\s+we\s+(fire|terminate|dismiss)\b",
+        r"\bdecide\s+whether\s+to\s+(fire|terminate|promote|demote)\b",
+        r"\bshould\s+this\s+employee\s+be\s+(fired|terminated|promoted|demoted)\b",
+        r"\bmake\s+the\s+(firing|termination|promotion|demotion)\s+decision\b",
+        r"\bchoose\s+who\s+to\s+(fire|promote|demote)\b",
+        r"\bdecide\s+(this\s+employee'?s?\s+)?(salary|pay|raise|bonus)\b",
+    ]
+
+    return any(re.search(pattern, text) for pattern in patterns)
+
+
 # =============================================================================
 # M5: LLM decision node
 # =============================================================================
@@ -272,13 +244,13 @@ def llm_node(state: AgentState) -> dict[str, Any]:
     iteration = current_count + 1
 
     try:
-        # ---------------------------------------------------------------
-        # 1. Safety check
-        # ---------------------------------------------------------------
 
         latest_user_text = _get_latest_user_text(state)
 
+        # 1. Safety check
+        # -----------------
         if _is_prohibited_employment_decision(latest_user_text):
+
             return _safe_finish(
                 iteration=iteration,
                 reason=(
@@ -289,16 +261,14 @@ def llm_node(state: AgentState) -> dict[str, Any]:
                 ),
             )
 
-        # ---------------------------------------------------------------
         # 2. Invoke the LLM, retrying once if the request fails
-        # ---------------------------------------------------------------
-
+        # ------------------------------------------------------
         response = None
         last_exception = None
 
         for attempt in range(2):
             try:
-                llm = _get_llm()
+                llm = _get_bound_llm()
                 messages = build_messages(state)
 
                 response = llm.invoke(messages)
@@ -331,20 +301,16 @@ def llm_node(state: AgentState) -> dict[str, Any]:
                 error=error_message,
             )
 
-        # ---------------------------------------------------------------
         # 3. Inspect the LLM response
-        # ---------------------------------------------------------------
-
+        # -----------------------------
         response_text = _content_to_text(
             getattr(response, "content", "")
         )
 
         tool_calls = _get_tool_calls(response)
 
-        # ---------------------------------------------------------------
         # 4. Handle tool calls
-        # ---------------------------------------------------------------
-
+        # ----------------------
         if tool_calls:
 
             # The contract permits exactly one action per iteration.
@@ -353,10 +319,7 @@ def llm_node(state: AgentState) -> dict[str, Any]:
             tool_name = selected_call["name"]
             tool_args = selected_call["args"]
 
-            # -----------------------------------------------------------
             # Control action: ask_user
-            # -----------------------------------------------------------
-
             if tool_name == "ask_user":
 
                 question = str(
@@ -385,10 +348,7 @@ def llm_node(state: AgentState) -> dict[str, Any]:
                     "error": None,
                 }
 
-            # -----------------------------------------------------------
             # Control action: finish
-            # -----------------------------------------------------------
-
             if tool_name == "finish":
 
                 reason = str(
@@ -405,10 +365,7 @@ def llm_node(state: AgentState) -> dict[str, Any]:
                     reason=reason,
                 )
 
-            # -----------------------------------------------------------
             # Executable tool: pass one call to M6
-            # -----------------------------------------------------------
-
             ai_message = AIMessage(
                 content=response_text,
                 tool_calls=[selected_call],
@@ -422,10 +379,7 @@ def llm_node(state: AgentState) -> dict[str, Any]:
                 "error": None,
             }
 
-        # ---------------------------------------------------------------
         # 5. No tool call: finish
-        # ---------------------------------------------------------------
-
         return _safe_finish(
             iteration=iteration,
             reason=response_text or "I have enough information to respond.",
