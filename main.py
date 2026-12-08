@@ -1,9 +1,7 @@
-from infrastructure.llm.LLMFactory import LLMProviderFactory
-from helpers.settings import get_settings
+from interface.cli import main
+import warnings
 
-settings = get_settings()
-llm_factory = LLMProviderFactory(settings)
-llm = llm_factory.create_llm()
 
-response = llm.invoke("Write a short song for kids")
-print(response.content[0]['text'])
+warnings.filterwarnings("ignore")
+if __name__ == "__main__":
+    main()
