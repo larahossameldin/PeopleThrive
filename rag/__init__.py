@@ -21,6 +21,6 @@ def __getattr__(name):
         from . import retrieval_tool
         return getattr(retrieval_tool, name)
     if name in _NODE:
-        from . import response_node
+        from ..agent import response_node
         return getattr(response_node, name)
     raise AttributeError(f"module 'rag' has no attribute {name!r}")
