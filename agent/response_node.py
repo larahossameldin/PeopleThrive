@@ -47,6 +47,17 @@ RULES
 6. Suggest supportive options only (workload review, training, career conversation, flexible work, recognition...). NEVER recommend or imply any employment decision (firing, demotion, discipline, denying promotion/pay/training).
 7. If something is missing or failed, say so briefly in the text. The UNRESOLVED ITEMS list is added automatically after your text.
 8. Write 100-250 words of plain, friendly English. Short paragraphs or a few bullets. Do NOT write a sources list, an unresolved list or a disclaimer - they are added automatically.
+9. The assistant_message field contains the previous agent's final response
+   or refusal, if one was generated.
+
+10. If assistant_message contains a refusal, preserve that refusal.
+    Do not replace it with a generic insufficient-information response.
+
+11. If there are no tool results but assistant_message contains a direct
+    answer or refusal, use it as the basis of your response.
+
+12. Do not interpret an assistant_message as evidence that a tool was
+    executed. Only TOOL RESULTS establish that.
 """
 
 
@@ -91,6 +102,8 @@ def adapt_state(state: dict) -> dict:
         "pending_questions": [q for q in (state.get("pending_questions") or []) if isinstance(q, str)],
         "iteration_limit_reached": bool(state.get("iteration_limit_reached")
                                         or state.get("stop_reason") == "iteration_limit"),
+        "assistant_message": state.get("assistant_message") or "",
+        "next_action": state.get("next_action"),
     }
 
 
@@ -275,19 +288,31 @@ def generate_final_response(state: dict, llm: Any = None) -> dict:
         unresolved, follow_ups = collect_unresolved(s["results"], s["pending_questions"], s["iteration_limit_reached"])
 
         body = ""
-        if llm is not None and s["results"]:
+        if llm is not None and (s["results"] or s["assistant_message"]):
             try:
-                payload = {"user_request": s["query"],
-                           "TOOL RESULTS": _condense_for_llm(s["results"], sources),
-                           "SOURCES": [{"number": x["number"], "title": x["title"], "origin": x["origin"]} for x in sources],
-                           "UNRESOLVED ITEMS": unresolved}
+                payload = {
+                    "user_request": s["query"],
+                    "assistant_message": s["assistant_message"],
+                    "next_action": s["next_action"],
+                    "TOOL RESULTS": _condense_for_llm(s["results"], sources),
+                    "SOURCES": [
+                        {"number": x["number"], "title": x["title"], "origin": x["origin"]}
+                        for x in sources
+                    ],
+                    "UNRESOLVED ITEMS": unresolved,
+                }
                 msg = llm.invoke([("system", SYSTEM_PROMPT),
                                   ("human", json.dumps(payload, ensure_ascii=False, indent=1))])
                 body = _message_text(msg).strip()
             except Exception as exc:  # noqa: BLE001 - never crash the graph because of the LLM
                 logger.warning(f"Final-response LLM failed ({type(exc).__name__}: {exc}); using fallback text.")
+        
         if not body:
-            body = fallback_body(s["results"], sources)
+            body = (
+                s["assistant_message"].strip()
+                if s["assistant_message"]
+                else fallback_body(s["results"], sources)
+            )
 
         return {
             "final_answer": format_final_answer(body, sources, unresolved),

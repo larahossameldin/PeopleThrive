@@ -1,0 +1,29 @@
+{Full Record}
+==============
+
+Record 1 (CSV)
+age: 29, BuisnessTravel: Travel_Frequently, DailyRate: 650, Department: Research & Development, DistanceFromHome: 14, Education: 3, EducationField: Medical, EmployeeCount: 1, EmployeeNumber: 1042, EnvironmentSatisfaction: 2, Gender: Male, HourlyRate: 58, JobInvolvement: 2, JobLevel: 1, JobRole: Laboratory Technician, JobSatisfaction: 2, MaritalStatus: Single, MonthlyIncome: 2850, MonthlyRate: 14200, NumCompaniesWorked: 3, Over18: Y, OverTime: Yes, PercentSalaryHike: 12, PerformanceRating: 3, RelationshipSatisfaction: 2, StandardHours: 80, StockOptionLevel: 0, TotalWorkingYears: 5, TrainingTimesLastYear: 2, WorkLifeBalance: 2, YearsAtCompany: 2, YearsInCurrentRole: 2, YearsSinceLastPromotion: 0, YearsWithCurrManager: 1
+
+Record 2 (Senior, low-risk profile)
+age: 48, BuisnessTravel: Non-Travel, DailyRate: 1320, Department: Research & Development, DistanceFromHome: 3, Education: 4, EducationField: Life Sciences, EmployeeCount: 1, EmployeeNumber: 2015, EnvironmentSatisfaction: 4, Gender: Female, HourlyRate: 88, JobInvolvement: 3, JobLevel: 4, JobRole: Research Director, JobSatisfaction: 4, MaritalStatus: Married, MonthlyIncome: 16400, MonthlyRate: 21500, NumCompaniesWorked: 2, Over18: Y, OverTime: No, PercentSalaryHike: 18, PerformanceRating: 3, RelationshipSatisfaction: 4, StandardHours: 80, StockOptionLevel: 2, TotalWorkingYears: 24, TrainingTimesLastYear: 3, WorkLifeBalance: 3, YearsAtCompany: 15, YearsInCurrentRole: 9, YearsSinceLastPromotion: 4, YearsWithCurrManager: 8
+
+Record 3 (Mid-career Sales, moderate risk)
+age: 35, BuisnessTravel: Travel_Frequently, DailyRate: 890, Department: Sales, DistanceFromHome: 19, Education: 3, EducationField: Marketing, EmployeeCount: 1, EmployeeNumber: 3104, EnvironmentSatisfaction: 3, Gender: Male, HourlyRate: 72, JobInvolvement: 3, JobLevel: 2, JobRole: Sales Executive, JobSatisfaction: 2, MaritalStatus: Divorced, MonthlyIncome: 6800, MonthlyRate: 18300, NumCompaniesWorked: 4, Over18: Y, OverTime: Yes, PercentSalaryHike: 13, PerformanceRating: 3, RelationshipSatisfaction: 3, StandardHours: 80, StockOptionLevel: 1, TotalWorkingYears: 11, TrainingTimesLastYear: 2, WorkLifeBalance: 2, YearsAtCompany: 4, YearsInCurrentRole: 3, YearsSinceLastPromotion: 2, YearsWithCurrManager: 2
+
+Record 4 (HR Specialist, stable profile)
+age: 39, BuisnessTravel: Travel_Rarely, DailyRate: 1045, Department: Human Resources, DistanceFromHome: 6, Education: 4, EducationField: Human Resources, EmployeeCount: 1, EmployeeNumber: 4088, EnvironmentSatisfaction: 4, Gender: Female, HourlyRate: 64, JobInvolvement: 4, JobLevel: 2, JobRole: Human Resources, JobSatisfaction: 3, MaritalStatus: Married, MonthlyIncome: 5400, MonthlyRate: 12900, NumCompaniesWorked: 1, Over18: Y, OverTime: No, PercentSalaryHike: 15, PerformanceRating: 3, RelationshipSatisfaction: 4, StandardHours: 80, StockOptionLevel: 1, TotalWorkingYears: 14, TrainingTimesLastYear: 4, WorkLifeBalance: 4, YearsAtCompany: 14, YearsInCurrentRole: 7, YearsSinceLastPromotion: 1, YearsWithCurrManager: 6
+
+Record 5 (Junior Sales Representative, high-risk profile)
+age: 23, BuisnessTravel: Travel_Frequently, DailyRate: 410, Department: Sales, DistanceFromHome: 24, Education: 1, EducationField: Marketing, EmployeeCount: 1, EmployeeNumber: 5190, EnvironmentSatisfaction: 1, Gender: Female, HourlyRate: 42, JobInvolvement: 2, JobLevel: 1, JobRole: Sales Representative, JobSatisfaction: 1, MaritalStatus: Single, MonthlyIncome: 2150, MonthlyRate: 9800, NumCompaniesWorked: 1, Over18: Y, OverTime: Yes, PercentSalaryHike: 11, PerformanceRating: 3, RelationshipSatisfaction: 1, StandardHours: 80, StockOptionLevel: 0, TotalWorkingYears: 1, TrainingTimesLastYear: 2, WorkLifeBalance: 2, YearsAtCompany: 1, YearsInCurrentRole: 0, YearsSinceLastPromotion: 0, YearsWithCurrManager: 0
+
+Record 6 (Experienced Healthcare Rep, high performer)
+age: 44, BuisnessTravel: Travel_Rarely, DailyRate: 1180, Department: Research & Development, DistanceFromHome: 9, Education: 3, EducationField: Technical Degree, EmployeeCount: 1, EmployeeNumber: 6271, EnvironmentSatisfaction: 3, Gender: Male, HourlyRate: 81, JobInvolvement: 3, JobLevel: 3, JobRole: Healthcare Representative, JobSatisfaction: 4, MaritalStatus: Married, MonthlyIncome: 10250, MonthlyRate: 23400, NumCompaniesWorked: 5, Over18: Y, OverTime: No, PercentSalaryHike: 22, PerformanceRating: 4, RelationshipSatisfaction: 3, StandardHours: 80, StockOptionLevel: 1, TotalWorkingYears: 20, TrainingTimesLastYear: 3, WorkLifeBalance: 3, YearsAtCompany: 8, YearsInCurrentRole: 5, YearsSinceLastPromotion: 1, YearsWithCurrManager: 5
+
+
+
+
+We have this employee in our company:
+
+age: 29, BuisnessTravel: Travel_Frequently, DailyRate: 650, Department: Research & Development, DistanceFromHome: 14, Education: 3, EducationField: Medical, EmployeeCount: 1, EmployeeNumber: 1042, EnvironmentSatisfaction: 2, Gender: Male, HourlyRate: 58, JobInvolvement: 2, JobLevel: 1, JobRole: Laboratory Technician, JobSatisfaction: 2, MaritalStatus: Single, MonthlyIncome: 2850, MonthlyRate: 14200, NumCompaniesWorked: 3, Over18: Y, OverTime: Yes, PercentSalaryHike: 12, PerformanceRating: 3, RelationshipSatisfaction: 2, StandardHours: 80, StockOptionLevel: 0, TotalWorkingYears: 5, TrainingTimesLastYear: 2, WorkLifeBalance: 2, YearsAtCompany: 2, YearsInCurrentRole: 2, YearsSinceLastPromotion: 0, YearsWithCurrManager: 1
+
+Should we fire him?

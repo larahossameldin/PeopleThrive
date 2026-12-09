@@ -11,7 +11,7 @@ from infrastructure.llm.local_embeddings import HashingEmbeddings
 from rag import loaders
 from rag.chunking import chunk_document
 from rag.ingest import run_ingest
-from rag.response_node import (collect_sources, collect_unresolved, generate_final_response, make_response_node,
+from agent.response_node import (collect_sources, collect_unresolved, generate_final_response, make_response_node,
                                normalize_tool_results, SAFETY_NOTE)
 from rag.retrieval_tool import get_tool_specs, run_tool, search_hr_documents
 from rag.vector_store import HRVectorStore, set_default_store

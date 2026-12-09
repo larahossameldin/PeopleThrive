@@ -108,14 +108,18 @@ def _unwrap_envelopes(tool_results: list) -> list: #used in default_final_node
     return out
 
 def default_final_node(state: AgentState) -> dict:
-    """Adapter around M2's rag/response_node.py. Translates our state names to theirs."""
-    from rag.response_node import make_response_node
+    """Adapter around M2's agent/response_node.py. Translates our state names to theirs."""
+    from agent.response_node import make_response_node
 
     first_user = next((m.content for m in state.get("messages", []) if isinstance(m, HumanMessage)), "")
+    last_assistant = next((m.content for m in reversed(state.get("messages", [])) if isinstance(m, AIMessage)),"",)
+
     adapted = {
         "user_query": first_user if isinstance(first_user, str) else str(first_user),
         "tool_results": _unwrap_envelopes(state.get("tool_results", [])),
         "iteration_limit_reached": limit_reached(state),
+        "assistant_message": last_assistant if isinstance(last_assistant, str) else str(last_assistant),
+        "next_action": state.get("next_action"),
     }
     out = make_response_node()(adapted)
     return {"final_answer": out["final_answer"]}
