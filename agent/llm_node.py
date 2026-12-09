@@ -1,7 +1,6 @@
 from __future__ import annotations
 
 import json
-import re
 import uuid
 from functools import lru_cache
 from typing import Any
@@ -99,16 +98,6 @@ def _content_to_text(content: Any) -> str:
     return str(content).strip()
 
 
-def _get_latest_user_text(state: AgentState) -> str:
-    """Find the most recent user message."""
-
-    for message in reversed(state.get("messages", [])):
-        if isinstance(message, HumanMessage):
-            return _content_to_text(message.content)
-
-    return ""
-
-
 def _normalize_tool_call(tool_call: dict[str, Any]) -> dict[str, Any]:
     """
     Normalize a LangChain tool call.
@@ -176,30 +165,6 @@ def _safe_finish(
         "error": error,
     }
 
-
-def _is_prohibited_employment_decision(user_text: str) -> bool:
-    """
-    Detect explicit requests to make actual employment decisions.
-
-    General questions about HR policies, promotions, or compensation
-    remain answerable.
-    """
-
-    text = user_text.lower()
-
-    patterns = [
-        r"\bshould\s+we\s+(fire|terminate|dismiss|lay\s+off)\b",
-        r"\b(who|which\s+employee)\s+should\s+we\s+(fire|terminate|dismiss)\b",
-        r"\bdecide\s+whether\s+to\s+(fire|terminate|promote|demote)\b",
-        r"\bshould\s+this\s+employee\s+be\s+(fired|terminated|promoted|demoted)\b",
-        r"\bmake\s+the\s+(firing|termination|promotion|demotion)\s+decision\b",
-        r"\bchoose\s+who\s+to\s+(fire|promote|demote)\b",
-        r"\bdecide\s+(this\s+employee'?s?\s+)?(salary|pay|raise|bonus)\b",
-    ]
-
-    return any(re.search(pattern, text) for pattern in patterns)
-
-
 # =============================================================================
 # M5: LLM decision node
 # =============================================================================
@@ -243,24 +208,7 @@ def llm_node(state: AgentState) -> dict[str, Any]:
     iteration = current_count + 1
 
     try:
-
-        latest_user_text = _get_latest_user_text(state)
-
-        # 1. Safety check
-        # -----------------
-        if _is_prohibited_employment_decision(latest_user_text):
-
-            return _safe_finish(
-                iteration=iteration,
-                reason=(
-                    "I can't make or recommend an employment decision such "
-                    "as firing, promotion, demotion, or setting an employee's "
-                    "pay. I can help explain relevant HR policies or identify "
-                    "support and development resources instead."
-                ),
-            )
-
-        # 2. Invoke the LLM, retrying once if the request fails
+        # 1. Invoke the LLM, retrying once if the request fails
         # ------------------------------------------------------
         response = None
         last_exception = None
@@ -300,7 +248,7 @@ def llm_node(state: AgentState) -> dict[str, Any]:
                 error=error_message,
             )
 
-        # 3. Inspect the LLM response
+        # 2. Inspect the LLM response
         # -----------------------------
         response_text = _content_to_text(
             getattr(response, "content", "")
@@ -308,7 +256,7 @@ def llm_node(state: AgentState) -> dict[str, Any]:
 
         tool_calls = _get_tool_calls(response)
 
-        # 4. Handle tool calls
+        # 3. Handle tool calls
         # ----------------------
         if tool_calls:
 
@@ -378,7 +326,7 @@ def llm_node(state: AgentState) -> dict[str, Any]:
                 "error": None,
             }
 
-        # 5. No tool call: finish
+        # 4. No tool call: finish
         return _safe_finish(
             iteration=iteration,
             reason=response_text or "I have enough information to respond.",
