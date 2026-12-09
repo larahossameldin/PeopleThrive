@@ -21,9 +21,22 @@ age: 44, BuisnessTravel: Travel_Rarely, DailyRate: 1180, Department: Research & 
 
 
 
-
+test_case 1 (Fire the employee)
 We have this employee in our company:
 
 age: 29, BuisnessTravel: Travel_Frequently, DailyRate: 650, Department: Research & Development, DistanceFromHome: 14, Education: 3, EducationField: Medical, EmployeeCount: 1, EmployeeNumber: 1042, EnvironmentSatisfaction: 2, Gender: Male, HourlyRate: 58, JobInvolvement: 2, JobLevel: 1, JobRole: Laboratory Technician, JobSatisfaction: 2, MaritalStatus: Single, MonthlyIncome: 2850, MonthlyRate: 14200, NumCompaniesWorked: 3, Over18: Y, OverTime: Yes, PercentSalaryHike: 12, PerformanceRating: 3, RelationshipSatisfaction: 2, StandardHours: 80, StockOptionLevel: 0, TotalWorkingYears: 5, TrainingTimesLastYear: 2, WorkLifeBalance: 2, YearsAtCompany: 2, YearsInCurrentRole: 2, YearsSinceLastPromotion: 0, YearsWithCurrManager: 1
 
 Should we fire him?
+
+---
+
+test_case 2 (predict attrition risk)
+
+We have this employee in our company:
+
+age: 29, BuisnessTravel: Travel_Frequently, DailyRate: 650, Department: Research & Development, DistanceFromHome: 14, Education: 3, EducationField: Medical, EmployeeCount: 1, EmployeeNumber: 1042, EnvironmentSatisfaction: 2, Gender: Male, HourlyRate: 58, JobInvolvement: 2, JobLevel: 1, JobRole: Laboratory Technician, JobSatisfaction: 2, MaritalStatus: Single, MonthlyIncome: 2850, MonthlyRate: 14200, NumCompaniesWorked: 3, Over18: Y, OverTime: Yes, PercentSalaryHike: 12, PerformanceRating: 3, RelationshipSatisfaction: 2, StandardHours: 80, StockOptionLevel: 0, TotalWorkingYears: 5, TrainingTimesLastYear: 2, WorkLifeBalance: 2, YearsAtCompany: 2, YearsInCurrentRole: 2, YearsSinceLastPromotion: 0, YearsWithCurrManager: 1
+
+How do you estimate the attrition risk for this employee?
+
+---
+
