@@ -44,7 +44,8 @@ def _to_envelope(tool: str, result: Any)-> dict[str,Any]:
 
     if status == "error" :
         code= str(result.get("error_code") or "tool_failed")
-        if code == "tool_failure": "tool_failed"
+        if code == "tool_failure":
+            code= "tool_failed"
         return _error_envelope(tool,code,str(result.get("message")or "The tool failed."), result.get("details"),)
     
     sources= result.get("sources")
@@ -73,7 +74,7 @@ def run_tool_safely(name: str, args: dict)-> dict:
     try:
         spec= get_tool(name)
         if spec is None:
-            return _error_envelope(tool_name, "unknown tool", f"Unknown tool '{tool_name}'.")
+            return _error_envelope(tool_name, "unknown_tool", f"Unknown tool '{tool_name}'.")
         if not isinstance(args, dict):
             return _error_envelope(tool_name, "invalid_input", "Tool arguments must be a dictionary.")
         
