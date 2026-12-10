@@ -1,15 +1,4 @@
-"""Agent-facing document retrieval tool (ChromaDB) - Member 2.
 
-    from rag.retrieval_tool import run_tool, get_tool_specs
-    run_tool("search_hr_documents", {"query": "reduce overtime burnout", "top_k": 4})
-
-Same contract as the ML tools (ml/prediction_tool.py):
-  * takes plain arguments and returns a JSON-serialisable dict,
-  * NEVER raises - failures come back as {"status": "error", ...},
-  * returns status "needs_more_info" when the query is missing/too vague,
-  * returns status "ok" with an empty `results` list when nothing relevant exists (it never forces weak matches),
-  * attaches the "decision-support only" disclaimer.
-"""
 from __future__ import annotations
 
 import json
@@ -23,7 +12,7 @@ from .vector_store import EmbeddingMismatchError, IndexNotBuiltError, get_defaul
 TOOL_NAME = "search_hr_documents"
 MAX_TOP_K = 8
 MAX_QUERY_CHARS = 500
-MAX_CHUNKS_PER_SOURCE = 2   # keeps the results diverse instead of 4 passages from the same file
+MAX_CHUNKS_PER_SOURCE = 2  
 
 DISCLAIMER = (
     "Guidance excerpts for supportive HR conversations only. Attrition estimates and these documents must NOT "
@@ -47,7 +36,7 @@ def search_hr_documents(query: str, top_k: int | None = None, doc_type: str | No
         from helpers.settings import get_settings
         settings = get_settings()
 
-        # ---- validate input --------------------------------------------------------------
+
         if not isinstance(query, str) or len(query.strip()) < 3:
             return {
                 "status": "needs_more_info", "tool": TOOL_NAME,
@@ -74,7 +63,7 @@ def search_hr_documents(query: str, top_k: int | None = None, doc_type: str | No
         if doc_type is not None and doc_type not in VALID_DOC_TYPES:
             return _error("invalid_input", f"Unknown doc_type '{doc_type}'.", allowed_doc_types=VALID_DOC_TYPES)
 
-        # ---- search ----------------------------------------------------------------------
+        
         store = get_default_store()
         hits = store.search(query, n_results=top_k * 3, doc_type=doc_type)
 
@@ -127,7 +116,7 @@ def search_hr_documents(query: str, top_k: int | None = None, doc_type: str | No
         return _error("tool_failure", f"{type(exc).__name__}: {exc}")
 
 
-# ------------------------------------------------------------------------ registry / specs
+#  registry / specs
 def get_tool_specs() -> list[dict]:
     """JSON-schema tool description for the LLM decision node (M5)."""
     return [{
@@ -171,6 +160,6 @@ def run_tool(name: str, args: dict) -> dict:
         return _error("invalid_input", f"Bad arguments for {name}: {exc}")
 
 
-if __name__ == "__main__":  # quick smoke test:  python -m rag.retrieval_tool "reduce overtime"
+if __name__ == "__main__":  
     q = " ".join(sys.argv[1:]) or "how can we reduce overtime and workload"
     print(json.dumps(search_hr_documents(q), indent=2, ensure_ascii=False))

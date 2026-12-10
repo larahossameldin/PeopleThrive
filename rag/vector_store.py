@@ -1,8 +1,3 @@
-"""Thin wrapper around ChromaDB (persistent, cosine similarity).
-
-We compute the embeddings ourselves (Google model, or the offline test model) and hand the
-vectors to Chroma, so Chroma never needs its own embedding function.
-"""
 from __future__ import annotations
 
 import time
@@ -19,25 +14,21 @@ from .paths import resolve_repo_path
 
 
 class IndexNotBuiltError(RuntimeError):
-    """The ChromaDB collection does not exist or is empty - run `python -m rag.ingest`."""
-
 
 class EmbeddingMismatchError(RuntimeError):
-    """The index was built with a different embedding model than the one configured now."""
-
-
+   
 class HRVectorStore:
     def __init__(self, persist_dir: str | Path, collection_name: str, embeddings: Embeddings,
                  embedding_id: str = "unknown"):
         self.persist_dir = resolve_repo_path(persist_dir)
         self.collection_name = collection_name
         self.embeddings = embeddings
-        self.embedding_id = embedding_id          # e.g. "GOOGLE:gemini-embedding-001"
+        self.embedding_id = embedding_id         
         self.persist_dir.mkdir(parents=True, exist_ok=True)
         self._client = chromadb.PersistentClient(
             path=str(self.persist_dir), settings=ChromaSettings(anonymized_telemetry=False))
 
-    # ------------------------------------------------------------------ build
+    #  build
     def _embed_in_batches(self, texts: list[str], batch_size: int, max_retries: int,
                           sleep: Callable[[float], None]) -> list[list[float]]:
         vectors: list[list[float]] = []
@@ -47,7 +38,7 @@ class HRVectorStore:
                 try:
                     vectors.extend(self.embeddings.embed_documents(batch))
                     break
-                except Exception as exc:  # rate limit / network hiccup -> wait and retry
+                except Exception as exc:  
                     if attempt == max_retries - 1:
                         raise
                     wait = 5 * (2 ** attempt)
@@ -64,7 +55,7 @@ class HRVectorStore:
         vectors = self._embed_in_batches([c["embed_text"] for c in chunks], batch_size, max_retries, sleep)
         try:
             self._client.delete_collection(self.collection_name)
-        except Exception:  # collection did not exist yet
+        except Exception: 
             pass
         col = self._client.create_collection(
             self.collection_name,
@@ -80,7 +71,7 @@ class HRVectorStore:
             )
         return col.count()
 
-    # ------------------------------------------------------------------ read
+    #  read
     def _get_collection(self):
         try:
             col = self._client.get_collection(self.collection_name)
@@ -120,7 +111,7 @@ class HRVectorStore:
         return hits
 
 
-# ---------------------------------------------------------------------- default (settings-based) store
+#  default (settings-based) store
 @lru_cache(maxsize=1)
 def _build_default_store() -> HRVectorStore:
     from helpers.settings import get_settings
