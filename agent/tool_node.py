@@ -22,6 +22,29 @@ from utils.logging import log_iteration
 
 _OK_STATUSES={"ok", "needs_more_info", "not_found", "refused"}
 
+import numpy as np
+
+
+def _to_python_types(value: Any) -> Any:
+    """Recursively convert NumPy values into native Python types."""
+
+    if isinstance(value, np.generic):
+        return value.item()
+
+    if isinstance(value, np.ndarray):
+        return value.tolist()
+
+    if isinstance(value, dict):
+        return {
+            key: _to_python_types(val)
+            for key, val in value.items()
+        }
+
+    if isinstance(value, (list, tuple)):
+        return [_to_python_types(item) for item in value]
+
+    return value
+
 #ENVELOPE HELPERS#################################
 def _error_envelope(tool:str,code:str,message:str,details:Any=None,)-> dict[str,Any]:
     return{
@@ -147,7 +170,7 @@ def tool_node(state: AgentState) -> dict:
     args = first.get("args")
     call_id = str(first.get("id") or "")
 
-    envelope = run_tool_safely(name, args if args is not None else {})
+    envelope = _to_python_types(run_tool_safely(name, args if args is not None else {}))
 
     log_iteration(
         iteration=iteration,
