@@ -1,7 +1,4 @@
-"""Tests for the rag package. Run from the repo root:   python -m pytest rag/tests -v
 
-They use the OFFLINE embedding model and a temporary ChromaDB folder, so they need no API key and no internet.
-"""
 import json
 
 import pytest
@@ -17,7 +14,7 @@ from rag.retrieval_tool import get_tool_specs, run_tool, search_hr_documents
 from rag.vector_store import HRVectorStore, set_default_store
 
 
-# ----------------------------------------------------------------------------- fixtures
+#  fixtures
 @pytest.fixture(autouse=True)
 def _settings(monkeypatch):
     monkeypatch.setenv("RAG_MIN_SCORE", "0.05")
@@ -39,7 +36,7 @@ def store(tmp_path):
     return s
 
 
-# ----------------------------------------------------------------------------- loaders / chunking
+#  loaders / chunking
 def test_clean_pages_removes_headers_footers_and_page_numbers():
     pages = [(i, f"ACME HR Toolkit\nBody text number {i} about retention strategies.\nPage {i}") for i in range(1, 6)]
     cleaned = loaders.clean_pages(pages, is_pdf=True)
@@ -102,7 +99,7 @@ def test_discover_documents_finds_synthetic_samples():
     assert sum(d["origin"] == "synthetic" for d in docs) >= 8
 
 
-# ----------------------------------------------------------------------------- ingest
+#  ingest
 def test_ingest_is_repeatable_without_duplicates(tmp_path):
     s = make_store(tmp_path)
     first = run_ingest(store=s, fetch=False)
@@ -110,7 +107,7 @@ def test_ingest_is_repeatable_without_duplicates(tmp_path):
     assert first["chunks_stored"] == second["chunks_stored"] == s.count() > 20
 
 
-# ----------------------------------------------------------------------------- retrieval tool
+#  retrieval tool
 def test_search_returns_relevant_cited_passages(store):
     out = search_hr_documents("reduce overtime and heavy workload")
     assert out["status"] == "ok" and out["result_count"] >= 1
@@ -189,7 +186,7 @@ def test_tool_spec_is_valid_schema():
     json.dumps(spec)
 
 
-# ----------------------------------------------------------------------------- response node
+#  response node
 ML_OK = {"tool": "predict_attrition_risk", "status": "ok", "risk_probability": 0.62, "risk_band": "High",
          "confidence": "low", "assumed_defaults": ["StockOptionLevel", "TrainingTimesLastYear"],
          "top_risk_factors": [{"feature": "OverTime", "value": "Yes", "effect_pct_points": 14.0}],
@@ -296,7 +293,7 @@ def test_node_without_llm_flag_uses_fallback():
     assert "Sources:" in node({"tool_results": [RAG_OK]})["final_answer"]
 
 
-# ----------------------------------------------------------------------------- downloader (no real network)
+#  downloader (no real network)
 def test_html_to_text_strips_navigation_and_scripts():
     from rag.fetch_sources import _html_to_text
     html = ("<html><head><title>Staff Retention</title><script>var x=1</script></head><body><nav>MENU LINKS</nav>"

@@ -1,11 +1,4 @@
-"""Build the ChromaDB knowledge base:  documents -> clean -> chunk -> embed -> store.
 
-    python -m rag.ingest                 # download missing public docs, then build the index
-    python -m rag.ingest --offline       # do not download anything (use files already on disk)
-
-Safe to run many times: the collection is rebuilt from scratch each time (no duplicates).
-Embeddings use the provider in .env (EMBEDDING_PROVIDER=GOOGLE needs GOOGLE_API_KEY).
-"""
 from __future__ import annotations
 
 import argparse
@@ -27,7 +20,7 @@ def build_chunks(chunk_size: int, chunk_overlap: int) -> tuple[list[dict], list[
         try:
             pages = load_document_pages(doc)
             doc_chunks = chunk_document(doc, pages, chunk_size, chunk_overlap)
-        except Exception as exc:  # noqa: BLE001 - one broken file must not stop the others
+        except Exception as exc:  
             logger.error(f"Skipping '{doc['doc_id']}' ({doc['path'].name}): {type(exc).__name__}: {exc}")
             continue
         logger.info(f"{doc['doc_id']}: {len(pages)} page(s) -> {len(doc_chunks)} chunks")

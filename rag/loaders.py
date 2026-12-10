@@ -1,10 +1,4 @@
-"""Find, read and clean the documents that go into ChromaDB.
 
-Documents come from two places:
-  * rag/data/sources.json   - the official list (title, publisher, URL, type...)
-  * any extra .pdf/.txt/.md file dropped into rag/data/external/ or rag/data/synthetic/
-    (picked up automatically, so adding a document never requires code changes)
-"""
 from __future__ import annotations
 
 import json
@@ -23,7 +17,7 @@ _PAGE_NUMBER_LINE = re.compile(r"^\s*(page\s*)?\d{1,4}(\s*(of|/)\s*\d{1,4})?\s*$
 _LIST_ITEM = re.compile(r"^\s*([\u2022\u25cf\u25aa\-\*]|\d{1,2}[.)])\s+")
 
 
-# ----------------------------------------------------------------------------- manifest
+#  manifest
 def load_manifest(path: Path = SOURCES_JSON) -> list[dict]:
     """Read sources.json. Returns [] (with a warning) if it is missing or broken."""
     try:
@@ -41,7 +35,6 @@ def _title_from_filename(path: Path) -> str:
 
 
 def discover_documents(manifest: list[dict] | None = None) -> list[dict]:
-    """Return one dict per document that exists on disk (manifest first, then extra files)."""
     manifest = load_manifest() if manifest is None else manifest
     docs: list[dict] = []
     seen_files: set[Path] = set()
@@ -83,7 +76,7 @@ def discover_documents(manifest: list[dict] | None = None) -> list[dict]:
     return docs
 
 
-# ----------------------------------------------------------------------------- reading
+#  reading
 def read_pages(path: Path) -> list[tuple[int | None, str]]:
     """Return [(page_number_or_None, raw_text), ...]."""
     suffix = path.suffix.lower()
@@ -96,14 +89,14 @@ def read_pages(path: Path) -> list[tuple[int | None, str]]:
     raise ValueError(f"Unsupported file type: {path.name}")
 
 
-# ----------------------------------------------------------------------------- cleaning
+#  cleaning
 def _norm_line(line: str) -> str:
     return re.sub(r"\s+", " ", line).strip()
 
 
 def _reflow(text: str) -> str:
     """Join hard-wrapped PDF lines into paragraphs but keep bullets and blank lines."""
-    text = re.sub(r"(?<=[a-z])-\n(?=[a-z])", "", text)       # re-join words split by a hyphen at a line end
+    text = re.sub(r"(?<=[a-z])-\n(?=[a-z])", "", text)      
     out: list[str] = []
     for raw in text.split("\n"):
         line = _norm_line(raw)
@@ -121,7 +114,7 @@ def _reflow(text: str) -> str:
 def clean_pages(pages: list[tuple[int | None, str]], *, is_pdf: bool) -> list[tuple[int | None, str]]:
     """Remove repeated headers/footers and page numbers (PDF) and normalise whitespace."""
     repeated: set[str] = set()
-    edge_lines = 2   # headers/footers live in the first / last few lines of a page
+    edge_lines = 2   
     if is_pdf and len(pages) >= 4:
         counts: Counter[str] = Counter()
         for _, text in pages:
