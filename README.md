@@ -178,7 +178,7 @@ python main.py
 If using the Streamlit interface, launch its application entry-point file:
 
 ```bash
-python -m streamlit run <streamlit_entry_point>.py
+python -m streamlit run interface/app.py
 ```
 
 ## Project Structure
