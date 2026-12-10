@@ -60,7 +60,13 @@ git clone https://github.com/larahossameldin/PeopleThrive.git
 cd PeopleThrive
 ```
 
-### 2. Create a Virtual Environment
+### 2. Create and Activate a Virtual Environment
+
+You can use either **Python's built-in `venv`** or **Conda** to create the project environment. Choose one method.
+
+**Option A: Using venv**
+
+Create the environment:
 
 ```bash
 python -m venv hr
@@ -72,11 +78,29 @@ Activate it on Windows:
 .\hr\Scripts\Activate.ps1
 ```
 
-Install the project dependencies:
+**Option B: Using Conda**
+
+Create the environment with Python 3.12:
+
+```bash
+conda create -n hr python=3.12
+```
+
+Activate it:
+
+```bash
+conda activate hr
+```
+
+**Install the project dependencies**
+
+After activating either environment, run:
 
 ```bash
 pip install -r requirements.txt
 ```
+
+Make sure the environment is activated whenever you work on the project.
 
 ### 3. Configure Environment Variables
 
