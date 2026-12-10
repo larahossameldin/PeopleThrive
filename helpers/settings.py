@@ -12,13 +12,13 @@ class Settings(BaseSettings):
     )
 
     # general
-    APP_NAME: str = "operia"
+    APP_NAME: str = "PeopleThrive"
     ENVIRONMENT: Literal["local", "staging", "production"] = "local"
     LOG_LEVEL: str = "INFO"
 
     # generation specs
-    GENERATION_PROVIDER: str = "OPENAI"
-    GENERATION_MODEL_NAME: str = "gpt-4o-mini"
+    GENERATION_PROVIDER: str = "GOOGLE"
+    GENERATION_MODEL_NAME: str = "gemini-3.5-flash-lite"
     GENERATION_DEFAULT_MAX_TOKENS: int= 1500
     GENERATION_DEFAULT_TEMPERATURE: float = 0.1
 
