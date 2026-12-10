@@ -2,6 +2,7 @@ import json
 from typing import Any,Callable,Optional
 from langchain_core.messages import AIMessage,HumanMessage,ToolMessage
 from langgraph.checkpoint.memory import MemorySaver #checkpointer saves a snapshot of the state after every step,MemorySaver keeps those snapshots in the computer's RAM, in a dictionary
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from langgraph.graph import END,START,StateGraph
 from loguru import logger #what prints and records messages like "something crashed here", with the time, the level, and the file and line
 from agent.state  import MAX_ITERATIONS,AgentState,initial_state,limit_reached 
@@ -158,7 +159,7 @@ def build_graph(llm_node=None, tool_node=None, final_node=None, checkpointer=Non
     )
     g.add_edge("final_response", END) # -> 1 arrow   (arrow 7)
 
-    return g.compile(checkpointer=checkpointer or MemorySaver())
+    return g.compile(checkpointer=checkpointer or MemorySaver(serde=JsonPlusSerializer(pickle_fallback=True)))
 
 _GRAPH = None  # built once, reused so the MemorySaver keeps threads between calls
 
