@@ -168,8 +168,9 @@ def collect_unresolved(results: list[dict], pending_questions: list[str] | None 
                 unresolved.append(f"No supporting document passage was found for the query "
                                   f"'{res.get('query', '')}'. This part is answered without document support.")
             if res.get("confidence") == "low":
+                assumed = list(res.get("assumed_defaults") or [])[:6]
                 unresolved.append(f"{tool}: the risk estimate has low confidence because many fields were "
-                                  f"assumed ({', '.join(map(str, res.get('assumed_defaults', [])[:6]) or ['several'])}).")
+                                f"assumed ({', '.join(map(str, assumed)) or 'several'}).")
             for q in res.get("optional_fields_that_would_help", []) or []:
                 text = q.get("question") if isinstance(q, dict) else str(q)
                 if text and len(follow_ups) < 5:
