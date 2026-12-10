@@ -1,10 +1,4 @@
-"""Download the public documents listed in rag/data/sources.json into rag/data/external/.
 
-    python -m rag.fetch_sources            # download only what is missing
-    python -m rag.fetch_sources --force    # download everything again
-
-Never raises: a failed download is reported and skipped (the sample policies still work).
-"""
 from __future__ import annotations
 
 import argparse
@@ -55,7 +49,7 @@ def fetch_one(entry: dict, force: bool = False) -> tuple[str, str]:
                 return "failed", "page text is too short (blocked or empty page?)"
             target.write_text(text, encoding="utf-8")
         return "downloaded", f"saved to {target.relative_to(DATA_DIR.parent)}"
-    except Exception as exc:  # noqa: BLE001 - network errors must not crash the pipeline
+    except Exception as exc:  
         return "failed", f"{type(exc).__name__}: {exc}"
 
 

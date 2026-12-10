@@ -1,19 +1,14 @@
-"""Split cleaned pages into overlapping chunks that carry source metadata."""
+
 from __future__ import annotations
 
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 
-MIN_CHUNK_CHARS = 60  # ignore tiny leftovers (page fragments, lone headings)
+MIN_CHUNK_CHARS = 60  
 
 
 def chunk_document(doc: dict, pages: list[tuple[int | None, str]],
                    chunk_size: int = 900, chunk_overlap: int = 150) -> list[dict]:
-    """Return [{"id", "text", "embed_text", "metadata"}].
-
-    * text       - the passage shown to the agent / user
-    * embed_text - "<title>\\n<text>" so the title also helps the search
-    * metadata   - everything needed later for citations (title, URL, page, type, origin)
-    """
+    
     if chunk_overlap >= chunk_size:
         raise ValueError("chunk_overlap must be smaller than chunk_size")
     splitter = RecursiveCharacterTextSplitter(
@@ -38,7 +33,7 @@ def chunk_document(doc: dict, pages: list[tuple[int | None, str]],
                     "url": doc["url"],
                     "doc_type": doc["doc_type"],
                     "origin": doc["origin"],
-                    "page": page_number or 0,        # 0 = not a paged document
+                    "page": page_number or 0,       
                     "chunk_index": i,
                 },
             })

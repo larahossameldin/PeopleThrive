@@ -1,11 +1,4 @@
-"""Check retrieval quality on 15 realistic questions and save a report.
 
-    python -m rag.evaluate_retrieval
-
-A question passes if one of the expected documents appears in the top-3 results.
-Writes rag/notebooks/retrieval_eval_results.md (a table you can show in the project report).
-Needs the index first:  python -m rag.ingest
-"""
 from __future__ import annotations
 
 import sys
@@ -14,7 +7,7 @@ from datetime import date
 from .paths import RAG_DIR
 from .retrieval_tool import search_hr_documents
 
-# (question, [any of these words in a top-3 source title counts as a pass])
+
 CASES = [
     ("How can we reduce regular overtime and heavy workload?", ["Flexible Work"]),
     ("Employee travels frequently for business, what can HR do?", ["Flexible Work"]),
