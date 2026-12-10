@@ -128,7 +128,27 @@ NEO4J_PASSWORD=your_password
 - Never commit `.env` or share your API keys and passwords.
 - If you change environment variables while the application or IDE is running, restart the IDE so the updated values are loaded.
 
-### 4. Start Neo4j Using Docker
+### 4. Build the RAG Index
+
+PeopleThrive uses ChromaDB to store and retrieve information from its HR documents. Run one of the following commands from the project root:
+
+**Download missing documents and build the index:**
+
+```bash
+python -m rag.ingest
+```
+
+This downloads any missing public documents, then builds the index.
+
+**Build the index using files already on disk:**
+
+```bash
+python -m rag.ingest --offline
+```
+
+This skips downloading and uses only the documents already available locally.
+
+### 5. Start Neo4j Using Docker
 
 PeopleThrive uses Neo4j as its HR knowledge graph database. Docker allows you to run Neo4j locally without installing it directly on your machine.
 
@@ -174,7 +194,7 @@ To check its status:
 docker ps -a
 ```
 
-### 5. Test the Neo4j Connection
+### 6. Test the Neo4j Connection
 
 With the container running and `.env` configured, execute:
 
@@ -191,7 +211,7 @@ Password set: True
 Connected to Neo4j
 ```
 
-### 6. Run the Application
+### 7. Run the Application
 
 After configuring the environment and starting the required services, launch the project using its entry point:
 
