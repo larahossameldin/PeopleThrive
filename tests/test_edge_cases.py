@@ -3,6 +3,9 @@
 
 Run:  python -m pytest tests/test_edge_cases.py -v
 """
+##ba test el actual model architecture ba3idan 3an el tools wel model 
+##We control exactly what the fake model says and what the fake tools return,
+# so we can test unusual situations 
 import types
 import uuid
 

@@ -1,7 +1,7 @@
 
 from langchain_core.messages import HumanMessage, ToolMessage
 
-from prompts import build_messages, SYSTEM_PROMPT
+from agent.prompts import build_messages, SYSTEM_PROMPT
 
 
 def test_build_messages():
